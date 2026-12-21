@@ -8,6 +8,12 @@ Merge the `registries` object from [`components-registries.json`](components-reg
 
 Then `npx shadcn@latest add @framebox/email-capture`, or ask an agent ("add the framebox email capture").
 
+## Use it from a project without React
+
+`components.json` here lists every registry, so the CLI works from any folder with `-c ~/src/framebox`:
+`npx shadcn@latest search @framebox -q "<words>" -c ~/src/framebox` and `npx shadcn@latest view @framebox/<item> -c ~/src/framebox`.
+Read the item's markup and styles and rebuild it in the project's own stack. Never add React for it.
+
 ## Add a component
 
 1. Put the file in `registry/framebox/<name>/<name>.tsx`. Import shadcn primitives from `@/components/ui/...`.
