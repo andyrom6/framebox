@@ -24,7 +24,7 @@ export function TestimonialCard({
 
   return (
     <Card className="h-full">
-      <CardContent className="space-y-3 pt-6">
+      <CardContent className="space-y-3">
         {rating ? (
           <p aria-label={`${rating} out of 5 stars`} className="text-amber-500">
             {"★".repeat(rating)}
