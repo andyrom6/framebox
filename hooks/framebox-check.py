@@ -18,7 +18,7 @@ SEARCHED = ("shadcn@latest search", "shadcn search", "search_items_in_registries
 STATE = Path.home() / ".cache" / "framebox-hook"
 
 REASON = """Framebox check (once per session, before the first UI edit): look for a ready-made component first.
-- Search: npx shadcn@latest search @framebox -q "<words>" -c ~/src/framebox  (then @react-bits, @magicui, @shadcn)
+- Search (run as is from any folder, no cd; it only reads): npx shadcn@latest search @framebox -q "<words>" -c ~/src/framebox  (then @react-bits, @magicui, @shadcn)
 - Read a fit: npx shadcn@latest view @<registry>/<item> -c ~/src/framebox
 - React project with a shadcn components.json: use the shadcn MCP and install it (see the Components rule).
 - Anything else: rebuild the item's markup and styles in this project's own stack. Never add React for it.
