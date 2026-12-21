@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "framebox",
+  "homepage": "https://github.com/andyrom6/framebox",
+  "items": [
+    {
+      "name": "email-capture",
+      "type": "registry:block",
+      "title": "Email Capture",
+      "description": "Waitlist or newsletter signup: heading, email field and button, with success and error states. Posts to any endpoint you pass in.",
+      "registryDependencies": ["button", "input"],
+      "files": [
+        { "path": "registry/framebox/email-capture/email-capture.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "testimonial-card",
+      "type": "registry:component",
+      "title": "Testimonial Card",
+      "description": "Quote card with avatar, name, role and optional star rating, for testimonial walls.",
+      "registryDependencies": ["card", "avatar"],
+      "files": [
+        { "path": "registry/framebox/testimonial-card/testimonial-card.tsx", "type": "registry:component" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "email-capture",
+  "title": "Email Capture",
+  "description": "Waitlist or newsletter signup: heading, email field and button, with success and error states. Posts to any endpoint you pass in.",
+  "registryDependencies": [
+    "button",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "registry/framebox/email-capture/email-capture.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\n\ntype Status = \"idle\" | \"sending\" | \"done\" | \"error\"\n\nexport function EmailCapture({\n  title = \"Join the waitlist\",\n  description = \"Be first to know when we launch.\",\n  buttonLabel = \"Notify me\",\n  endpoint,\n}: {\n  title?: string\n  description?: string\n  buttonLabel?: string\n  /** URL that accepts a JSON POST of { email }. */\n  endpoint: string\n}) {\n  const [email, setEmail] = useState(\"\")\n  const [status, setStatus] = useState<Status>(\"idle\")\n\n  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {\n    e.preventDefault()\n    setStatus(\"sending\")\n    try {\n      const res = await fetch(endpoint, {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        body: JSON.stringify({ email }),\n      })\n      setStatus(res.ok ? \"done\" : \"error\")\n    } catch {\n      setStatus(\"error\")\n    }\n  }\n\n  return (\n    <section className=\"mx-auto w-full max-w-md space-y-4 text-center\">\n      <h2 className=\"text-2xl font-semibold tracking-tight\">{title}</h2>\n      <p className=\"text-muted-foreground\">{description}</p>\n      {status === \"done\" ? (\n        <p role=\"status\" className=\"font-medium\">\n          Thanks, you're on the list.\n        </p>\n      ) : (\n        <form onSubmit={onSubmit} className=\"flex gap-2\">\n          <label htmlFor=\"email-capture\" className=\"sr-only\">\n            Email address\n          </label>\n          <Input\n            id=\"email-capture\"\n            type=\"email\"\n            required\n            autoComplete=\"email\"\n            placeholder=\"you@example.com\"\n            value={email}\n            onChange={(e) => setEmail(e.target.value)}\n          />\n          <Button type=\"submit\" disabled={status === \"sending\"}>\n            {status === \"sending\" ? \"Sending…\" : buttonLabel}\n          </Button>\n        </form>\n      )}\n      {status === \"error\" && (\n        <p role=\"alert\" className=\"text-sm text-destructive\">\n          Something went wrong. Please try again.\n        </p>\n      )}\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}
