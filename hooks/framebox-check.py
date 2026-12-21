@@ -35,6 +35,26 @@ def is_ui(path: Path, cwd: Path) -> bool:
     return False
 
 
+def searched(transcript: str | None) -> bool:
+    """True if the agent itself ran a registry search. Only tool calls count: the loaded instructions quote the
+    search command too."""
+    if not transcript or not Path(transcript).is_file():
+        return False
+    for line in Path(transcript).read_text(errors="ignore").splitlines():
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if entry.get("type") != "assistant":
+            continue
+        for part in (entry.get("message") or {}).get("content") or []:
+            if isinstance(part, dict) and part.get("type") == "tool_use":
+                call = part.get("name", "") + json.dumps(part.get("input"))
+                if any(s in call for s in SEARCHED):
+                    return True
+    return False
+
+
 def decide(data: dict, state: Path = STATE) -> dict | None:
     """Return the hook's JSON output, or None to let the edit through."""
     file_path = (data.get("tool_input") or {}).get("file_path") or ""
@@ -42,11 +62,8 @@ def decide(data: dict, state: Path = STATE) -> dict | None:
     path = Path(file_path)
     if not file_path or "framebox" in path.parts or not is_ui(path, cwd):
         return None
-    transcript = data.get("transcript_path")
-    if transcript and Path(transcript).is_file():
-        text = Path(transcript).read_text(errors="ignore")
-        if any(s in text for s in SEARCHED):
-            return None
+    if searched(data.get("transcript_path")):
+        return None
     marker = state / str(data.get("session_id") or "unknown")
     if marker.exists():
         return None
@@ -70,8 +87,11 @@ def self_test() -> None:
         assert decide(ev("pay.test.mjs"), st) is None, "test file passes"
         assert decide(ev("app.js"), st)["hookSpecificOutput"]["permissionDecision"] == "deny", "first UI edit denied"
         assert decide(ev("styles.css"), st) is None, "second UI edit in same session passes"
-        tr.write_text('{"cmd": "npx shadcn@latest search @framebox -q x"}')
-        assert decide(ev("app.js", "s2"), st) is None, "already searched passes"
+        tr.write_text(json.dumps({"type": "attachment", "content": "npx shadcn@latest search @framebox"}))
+        assert decide(ev("app.js", "s2"), st) is not None, "instruction text alone does not count as a search"
+        call = {"type": "tool_use", "name": "Bash", "input": {"command": "npx shadcn@latest search @framebox -q x"}}
+        tr.write_text(json.dumps({"type": "assistant", "message": {"content": [call]}}))
+        assert decide(ev("app.js", "s2b"), st) is None, "a real search passes"
         tr.write_text("")
         (proj / "index.html").unlink()
         assert decide(ev("app.js", "s3"), st) is None, "plain JS outside a front-end project passes"
