@@ -4,11 +4,7 @@ Our own shadcn component registry. Agents install from it through the shadcn MCP
 
 ## Use it in a project
 
-Add to the project's `components.json`:
-
-```json
-{ "registries": { "@framebox": "https://raw.githubusercontent.com/andyrom6/framebox/main/public/r/{name}.json" } }
-```
+Merge the `registries` object from [`components-registries.json`](components-registries.json) into the project's `components.json`. The shadcn MCP only searches registries listed there; that file adds framebox plus Magic UI, React Bits, Motion Primitives and Aceternity.
 
 Then `npx shadcn@latest add @framebox/email-capture`, or ask an agent ("add the framebox email capture").
 

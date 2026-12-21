@@ -1,0 +1,9 @@
+{
+  "registries": {
+    "@framebox": "https://raw.githubusercontent.com/andyrom6/framebox/main/public/r/{name}.json",
+    "@magicui": "https://magicui.design/r/{name}",
+    "@react-bits": "https://reactbits.dev/r/{name}.json",
+    "@motion-primitives": "https://motion-primitives.com/c/{name}.json",
+    "@aceternity": "https://ui.aceternity.com/registry/{name}.json"
+  }
+}
