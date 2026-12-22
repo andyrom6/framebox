@@ -4,6 +4,14 @@
     "@magicui": "https://magicui.design/r/{name}",
     "@react-bits": "https://reactbits.dev/r/{name}.json",
     "@motion-primitives": "https://motion-primitives.com/c/{name}.json",
-    "@aceternity": "https://ui.aceternity.com/registry/{name}.json"
+    "@aceternity": "https://ui.aceternity.com/registry/{name}.json",
+    "@7ovr": "https://7ovr.com/r/{name}.json",
+    "@hirael": "https://hirael.com/r/{name}.json",
+    "@weinc": "https://we.inc/r/{name}.json",
+    "@smoothui": "https://smoothui.dev/r/{name}.json",
+    "@evilcharts": "https://evilcharts.com/r/{name}.json",
+    "@keyline-ui": "https://keyline-ui.dev/r/{name}.json",
+    "@kibo-ui": "https://www.kibo-ui.com/r/{name}.json",
+    "@astryx": "https://astryx.atmeta.com/shadcn/{name}.json"
   }
 }
